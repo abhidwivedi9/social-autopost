@@ -1784,13 +1784,23 @@
   let refEditingKeys={};
   let refNoteOpen={};
 
+  function deleteUserNote(container,key){
+    if(!confirm("Delete this note? This can't be undone."))return;
+    delete refEdits[key];
+    refEditingKeys[key]=false;refNoteOpen[key]=false;
+    partsSavedHint(persistRefEdits());
+    renderUserNote(container,key);
+    toast("Note deleted");
+  }
   function renderUserNote(container,key){
     const editing=!!refEditingKeys[key];
     const text=refEdits[key]||"";
     if(editing){
       container.innerHTML=`<textarea class="runinput" placeholder="Add your own detail for this command…"></textarea>
-        <div class="runactions"><button class="linkbtn" data-act="cancel">cancel</button><button class="btn sm primary" data-act="save">save</button></div>`;
+        <div class="runactions"><button class="linkbtn" data-act="cancel">cancel</button><button class="btn sm primary" data-act="save">save</button>${text?'<button class="linkbtn danger" data-act="del" style="margin-left:auto">delete note</button>':''}</div>`;
       container.querySelector(".runinput").value=text;
+      const delBtn=container.querySelector('[data-act="del"]');
+      if(delBtn)delBtn.addEventListener("click",()=>deleteUserNote(container,key));
       container.querySelector('[data-act="save"]').addEventListener("click",()=>{
         const val=container.querySelector(".runinput").value.trim();
         if(val)refEdits[key]=val;else delete refEdits[key];
@@ -1812,12 +1822,13 @@
           </div>
           <div class="run-body">
             <div class="run-text"></div>
-            <div class="run-edit-row"><button class="linkbtn" data-act="edit">edit</button></div>
+            <div class="run-edit-row"><button class="linkbtn" data-act="edit">edit</button><button class="linkbtn danger" data-act="del" style="margin-left:12px">delete</button></div>
           </div>
         </div>`;
       container.querySelector(".run-text").textContent=text;
       container.querySelector(".run-head").addEventListener("click",()=>{refNoteOpen[key]=!open;renderUserNote(container,key);});
       container.querySelector('[data-act="edit"]').addEventListener("click",(e)=>{e.stopPropagation();refEditingKeys[key]=true;renderUserNote(container,key);});
+      container.querySelector('[data-act="del"]').addEventListener("click",(e)=>{e.stopPropagation();deleteUserNote(container,key);});
     }else{
       container.innerHTML=`<button class="add-note-btn" data-act="edit">✎ add your notes</button>`;
       container.querySelector('[data-act="edit"]').addEventListener("click",()=>{refEditingKeys[key]=true;renderUserNote(container,key);});
@@ -2246,8 +2257,16 @@
           <div class="mynote-actions">
             <button class="btn sm" data-act="cancel">Cancel</button>
             <button class="btn primary sm" data-act="save">Save note</button>
+            ${(n.title||n.body)?'<button class="linkbtn danger" data-act="del" style="margin-left:auto">delete</button>':''}
           </div>
         </div>`;
+      const dEl=el.querySelector('[data-act="del"]');
+      if(dEl)dEl.addEventListener("click",()=>{
+        if(!confirm("Delete this note? This can't be undone."))return;
+        myNotes=myNotes.filter(x=>x.id!==n.id);
+        myNotesEditing[n.id]=false;
+        persistNotes();renderNotes();toast("Note deleted");
+      });
       el.querySelector('[data-act="save"]').addEventListener("click",()=>{
         n.title=el.querySelector(".mtitlein").value.trim();
         n.body=el.querySelector(".mbodyin").value;
