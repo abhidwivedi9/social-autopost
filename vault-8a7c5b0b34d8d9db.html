@@ -1871,10 +1871,8 @@
       const t=document.createElement("div");t.className="rparts";t.innerHTML=defHtml;container.appendChild(t);
     }
     const bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-top:2px";
-    bar.innerHTML=`<button class="linkbtn" data-act="edit">✎ ${edited!==undefined||defHtml?"edit explanation":"add explanation"}</button>${edited!==undefined&&defHtml?'<button class="linkbtn" data-act="reset">↺ reset to original</button>':""}`;
+    bar.innerHTML=`<button class="linkbtn" data-act="edit">✎ ${edited!==undefined||defHtml?"edit explanation":"add explanation"}</button>`;
     bar.querySelector('[data-act="edit"]').addEventListener("click",()=>{refEditingKeys[key]=true;renderParts(container,key,defHtml);});
-    const rb=bar.querySelector('[data-act="reset"]');
-    if(rb)rb.addEventListener("click",()=>{delete refEdits[key];partsSavedHint(persistRefEdits());renderParts(container,key,defHtml);});
     container.appendChild(bar);
   }
 
