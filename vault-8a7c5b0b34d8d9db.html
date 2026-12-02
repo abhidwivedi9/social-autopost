@@ -218,6 +218,38 @@
   .kn-star-btn{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted-2);font-size:15px;line-height:1;padding:4px 9px;cursor:pointer;flex:0 0 auto;transition:.15s}
   .kn-star-btn:hover{color:#ffd24a;border-color:#ffd24a}
   .kn-star-btn.on{color:#ffd24a;border-color:#ffd24a;background:rgba(255,210,74,.14)}
+  /* Q&A Book */
+  .qa-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .qa-bar .search{flex:1 1 220px}
+  .qa-chap{border:1px solid var(--border-soft);border-left:4px solid var(--qc,#6aa8ff);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+  .qa-chead{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
+  .qa-chead:hover{background:rgba(255,255,255,.03)}
+  .qa-no{font-family:var(--mono);font-size:12px;font-weight:700;color:#0e1620;background:var(--qc,#6aa8ff);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
+  .qa-ctitle{flex:1;min-width:0;font-weight:700;font-size:16px;overflow-wrap:anywhere}
+  .qa-count{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--border-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .qa-chev{color:var(--muted-2);font-family:var(--mono);font-size:12px;transition:transform .18s}
+  .qa-chap.open .qa-chev{transform:rotate(90deg)}
+  .qa-body{display:none;padding:2px 14px 14px}
+  .qa-chap.open .qa-body{display:block}
+  .qa-item{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:11px;padding:12px 13px;margin-top:10px}
+  .qa-row{display:flex;gap:10px;align-items:flex-start}
+  .qa-badge{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:800}
+  .qa-badge.q{background:var(--qc,#6aa8ff);color:#0e1620}
+  .qa-badge.a{background:rgba(51,209,155,.18);color:#33d19b;border:1px solid rgba(51,209,155,.4)}
+  .qa-q{font-weight:650;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+  .qa-a{margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);font-size:14px;line-height:1.6;color:var(--text);min-width:0;flex:1}
+  .qa-text{white-space:pre-wrap;overflow-wrap:anywhere}
+  .qa-code{background:var(--code-bg,#0a1119);border:1px solid var(--border-soft);border-radius:8px;padding:10px 12px;margin:8px 0;font-family:var(--mono);font-size:12.5px;overflow-x:auto;white-space:pre}
+  .qa-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end}
+  .qa-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft)}
+  .qa-foot .sp{flex:1}
+  .qa-form{background:var(--panel-2);border:1px solid var(--qc,#6aa8ff);border-radius:11px;padding:12px;margin-top:10px}
+  .qa-form label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted-2);margin:0 0 5px}
+  .qa-form input,.qa-form textarea{width:100%;box-sizing:border-box;background:var(--ink);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 11px;font-family:var(--sans);font-size:14px;line-height:1.5;margin-bottom:10px}
+  .qa-form textarea{min-height:110px;resize:vertical}
+  .qa-form input:focus,.qa-form textarea:focus{outline:none;border-color:var(--qc,#6aa8ff)}
+  .qa-form .row{display:flex;gap:8px;justify-content:flex-end}
+  .qa-hint{color:var(--muted-2);font-size:12px;margin:-4px 0 10px}
   /* text highlighter (Kubernetes Notes) */
   #hlBar{position:fixed;z-index:9999;display:none;gap:5px;align-items:center;background:#0a1119;border:1px solid var(--border);border-radius:12px;padding:6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none;touch-action:manipulation}
   #hlBar .hlb{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.28);cursor:pointer;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0;background:#1b2c3d;transition:transform .12s}
@@ -336,6 +368,7 @@
     <button class="vtab on" data-view="kube">☸️ Kubernetes</button>
     <button class="vtab" data-view="terraform">🏗️ Terraform Commands</button>
     <button class="vtab" data-view="cicdpipes">🔁 CI/CD &amp; Pipelines</button>
+    <button class="vtab" data-view="qabook">📚 Q&amp;A Book</button>
     <button class="vtab" data-view="notes">🗒️ My Notes</button>
   </div>
 
@@ -360,6 +393,7 @@
   <div id="kubectlView" style="display:none"></div>
   <div id="helmView" style="display:none"></div>
   <div id="dockerView" style="display:none"></div>
+  <div id="qabookView" style="display:none"></div>
 
   <div id="terraformView" style="display:none"></div>
 
@@ -2596,7 +2630,7 @@
   // currentView is the leaf view on screen: gke | k8snotes | kubectl | helm | terraform | cicd | pipes | notes.
   // Top-level tabs group them: Kubernetes (gke, k8snotes, kubectl, helm), Terraform, CI/CD & Pipelines (cicd, pipes), My Notes.
   let currentView="gke";
-  const GROUP_OF={docker:"docker",gke:"kube",k8snotes:"kube",kubectl:"kube",helm:"kube",terraform:"terraform",cicd:"cicdpipes",pipes:"cicdpipes",notes:"notes"};
+  const GROUP_OF={qabook:"qabook",docker:"docker",gke:"kube",k8snotes:"kube",kubectl:"kube",helm:"kube",terraform:"terraform",cicd:"cicdpipes",pipes:"cicdpipes",notes:"notes"};
   const lastLeaf={kube:"gke",cicdpipes:"cicd"};
 
   const $=s=>document.querySelector(s);
@@ -2638,6 +2672,121 @@
     }catch(e){toast("Not a valid vault JSON");}
   };r.readAsText(file);}
 
+  // ============ Q&A BOOK ============
+  // Chapters, each with many question/answer cards. The whole book is ONE JSON string kept in refEdits under "qabook::v1",
+  // so it syncs to the cloud, shows on every device, and is included in Export/Import with no new Firebase path or rule.
+  const QA_KEY="qabook::v1";
+  const QA_COLORS=["#6aa8ff","#33d19b","#ffd24a","#ff7ab6","#b79bff","#ff9a3c","#4dd0e1"];
+  let qaOpen={}, qaSearch="", qaEdit=null;
+  function qaLoad(){try{const a=JSON.parse(refEdits[QA_KEY]||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function qaStore(book){refEdits[QA_KEY]=JSON.stringify(book);partsSavedHint(persistRefEdits());}
+  function qaMutate(fn){const b=qaLoad();fn(b);qaStore(b);qaList();}
+  function qaId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+  const QA_LANG=/^(bash|sh|shell|yaml|yml|json|python|py|go|js|javascript|sql|dockerfile|hcl|terraform|text|ini|toml|xml|html)\n/i;
+  function qaRich(t){
+    return String(t||"").split("```").map((p,i)=>i%2
+      ? '<pre class="qa-code">'+esc(p.replace(QA_LANG,"").replace(/^\n/,"").replace(/\n$/,""))+'</pre>'
+      : (p.trim()?'<div class="qa-text">'+esc(p.replace(/^\n+|\n+$/g,""))+'</div>':"")).join("");
+  }
+  function renderQABook(){
+    const view=$("#qabookView");view.innerHTML="";
+    const intro=document.createElement("div");intro.className="refintro";
+    intro.innerHTML="Your own <b style=\"color:#ffd24a\">interview Q&amp;A notebook</b>. Make a <b>chapter</b> (for example Docker, Kubernetes, Terraform), then add as many <b>questions and answers</b> inside it as you like. It is saved with your vault (to the cloud when you are signed in), so it shows on all your devices. Tip: put commands between <b>```</b> lines to show them as a code box.";
+    view.appendChild(intro);
+    const bar=document.createElement("div");bar.className="qa-bar";
+    bar.innerHTML='<div class="search"><span class="icon">⌕</span><input id="qaSearch" placeholder="Search questions and answers…" autocomplete="off" /></div><button class="btn primary sm" id="qaNewChap">＋ New chapter</button><button class="btn sm" id="qaExpand">Expand all</button><button class="btn sm" id="qaCollapse">Collapse all</button>';
+    view.appendChild(bar);
+    const list=document.createElement("div");list.id="qaList";view.appendChild(list);
+    const inp=bar.querySelector("#qaSearch");inp.value=qaSearch;
+    inp.addEventListener("input",()=>{qaSearch=inp.value;qaList();});
+    bar.querySelector("#qaNewChap").addEventListener("click",()=>{qaEdit={newChapter:true};qaList();const t=document.querySelector("#qaList .qa-form input");if(t)t.focus();});
+    bar.querySelector("#qaExpand").addEventListener("click",()=>{qaLoad().forEach(c=>{qaOpen[c.id]=true;});qaList();});
+    bar.querySelector("#qaCollapse").addEventListener("click",()=>{qaOpen={};qaList();});
+    qaList();
+  }
+  function qaForm(color,fields,onSave,onCancel){
+    const f=document.createElement("div");f.className="qa-form";f.style.setProperty("--qc",color);
+    f.innerHTML=fields.map((x,i)=>'<label>'+x.label+'</label>'+(x.area?'<textarea data-i="'+i+'" placeholder="'+x.ph+'"></textarea>':'<input data-i="'+i+'" placeholder="'+x.ph+'" />')+(x.hint?'<div class="qa-hint">'+x.hint+'</div>':"")).join("")+'<div class="row"><button class="btn sm" data-a="cancel">Cancel</button><button class="btn primary sm" data-a="save">Save</button></div>';
+    fields.forEach((x,i)=>{const el=f.querySelector('[data-i="'+i+'"]');el.value=x.val||"";});
+    f.querySelector('[data-a="cancel"]').addEventListener("click",onCancel);
+    f.querySelector('[data-a="save"]').addEventListener("click",()=>onSave(fields.map((x,i)=>f.querySelector('[data-i="'+i+'"]').value)));
+    return f;
+  }
+  function qaList(){
+    const list=document.getElementById("qaList");if(!list)return;
+    list.innerHTML="";
+    const book=qaLoad(), q=qaSearch.trim().toLowerCase();
+    const cancel=()=>{qaEdit=null;qaList();};
+    if(qaEdit&&qaEdit.newChapter){
+      list.appendChild(qaForm("#ffd24a",[{label:"Chapter name",ph:"e.g. Docker basics",val:""}],v=>{
+        const name=v[0].trim();if(!name){toast("Type a chapter name");return;}
+        const id=qaId();qaOpen[id]=true;qaEdit=null;qaMutate(b=>{b.push({id:id,title:name,items:[]});});
+      },cancel));
+    }
+    let any=false;
+    book.forEach((ch,ci)=>{
+      const color=QA_COLORS[ci%QA_COLORS.length];
+      const titleHit=!!q&&ch.title.toLowerCase().includes(q);
+      const items=(ch.items||[]).filter(it=>!q||titleHit||(it.q+" "+it.a).toLowerCase().includes(q));
+      if(q&&!items.length&&!titleHit)return;
+      any=true;
+      const open=!!qaOpen[ch.id]||!!q||(qaEdit&&qaEdit.c===ch.id);
+      const box=document.createElement("div");box.className="qa-chap"+(open?" open":"");box.style.setProperty("--qc",color);
+      box.innerHTML='<div class="qa-chead"><span class="qa-no">'+(ci+1)+'</span><span class="qa-ctitle">'+esc(ch.title)+'</span><span class="qa-count">'+(ch.items||[]).length+' Q&amp;A</span><span class="qa-chev">▶</span></div><div class="qa-body"></div>';
+      box.querySelector(".qa-chead").addEventListener("click",()=>{qaOpen[ch.id]=!open;qaList();});
+      const body=box.querySelector(".qa-body");
+      if(qaEdit&&qaEdit.c===ch.id&&qaEdit.rename){
+        body.appendChild(qaForm(color,[{label:"Chapter name",ph:"Chapter name",val:ch.title}],v=>{
+          const name=v[0].trim();if(!name){toast("Type a chapter name");return;}
+          qaEdit=null;qaMutate(b=>{const c=b.find(x=>x.id===ch.id);if(c)c.title=name;});
+        },cancel));
+      }
+      items.forEach((it)=>{
+        const no=(ch.items||[]).indexOf(it)+1;
+        if(qaEdit&&qaEdit.c===ch.id&&qaEdit.i===it.id){
+          body.appendChild(qaForm(color,[{label:"Question",ph:"Type the question",val:it.q},{label:"Answer",ph:"Type the answer. Use ``` lines around commands to show a code box.",val:it.a,area:true}],v=>{
+            if(!v[0].trim()){toast("Type the question");return;}
+            qaEdit=null;qaMutate(b=>{const c=b.find(x=>x.id===ch.id);const t=c&&c.items.find(x=>x.id===it.id);if(t){t.q=v[0].trim();t.a=v[1];}});
+          },cancel));
+          return;
+        }
+        const card=document.createElement("div");card.className="qa-item";
+        card.innerHTML='<div class="qa-row"><span class="qa-badge q">Q'+no+'</span><div class="qa-q">'+esc(it.q)+'</div></div><div class="qa-row qa-a"><span class="qa-badge a">A</span><div style="min-width:0;flex:1">'+(qaRich(it.a)||'<span style="color:var(--muted-2);font-style:italic">no answer yet</span>')+'</div></div><div class="qa-acts"><button class="btn sm" data-a="copy">⧉ copy</button><button class="btn sm" data-a="edit">✎ edit</button><button class="linkbtn danger" data-a="del">delete</button></div>';
+        card.querySelector('[data-a="copy"]').addEventListener("click",(e)=>copy("Q: "+it.q+"\n\nA: "+it.a,e.currentTarget));
+        card.querySelector('[data-a="edit"]').addEventListener("click",()=>{qaOpen[ch.id]=true;qaEdit={c:ch.id,i:it.id};qaList();});
+        card.querySelector('[data-a="del"]').addEventListener("click",()=>{
+          if(!confirm("Delete this question and answer? This can't be undone."))return;
+          qaMutate(b=>{const c=b.find(x=>x.id===ch.id);if(c)c.items=c.items.filter(x=>x.id!==it.id);});toast("Deleted");
+        });
+        body.appendChild(card);
+      });
+      if(qaEdit&&qaEdit.c===ch.id&&qaEdit.i==="new"){
+        body.appendChild(qaForm(color,[{label:"Question",ph:"Type the question",val:""},{label:"Answer",ph:"Type the answer. Use ``` lines around commands to show a code box.",val:"",area:true}],v=>{
+          if(!v[0].trim()){toast("Type the question");return;}
+          qaEdit=null;qaMutate(b=>{const c=b.find(x=>x.id===ch.id);if(c)c.items.push({id:qaId(),q:v[0].trim(),a:v[1]});});
+        },cancel));
+      }
+      const foot=document.createElement("div");foot.className="qa-foot";
+      foot.innerHTML='<button class="btn primary sm" data-a="add">＋ Add question</button><span class="sp"></span><button class="btn sm" data-a="up" title="Move chapter up">↑</button><button class="btn sm" data-a="down" title="Move chapter down">↓</button><button class="btn sm" data-a="rename">✎ Rename</button><button class="linkbtn danger" data-a="delch">delete chapter</button>';
+      foot.querySelector('[data-a="add"]').addEventListener("click",()=>{qaOpen[ch.id]=true;qaEdit={c:ch.id,i:"new"};qaList();const t=document.querySelector("#qaList .qa-form input");if(t)t.focus();});
+      foot.querySelector('[data-a="rename"]').addEventListener("click",()=>{qaOpen[ch.id]=true;qaEdit={c:ch.id,rename:true};qaList();});
+      foot.querySelector('[data-a="up"]').addEventListener("click",()=>qaMutate(b=>{const i=b.findIndex(x=>x.id===ch.id);if(i>0){const t=b[i-1];b[i-1]=b[i];b[i]=t;}}));
+      foot.querySelector('[data-a="down"]').addEventListener("click",()=>qaMutate(b=>{const i=b.findIndex(x=>x.id===ch.id);if(i>=0&&i<b.length-1){const t=b[i+1];b[i+1]=b[i];b[i]=t;}}));
+      foot.querySelector('[data-a="delch"]').addEventListener("click",()=>{
+        const n=(ch.items||[]).length;
+        if(!confirm('Delete the chapter "'+ch.title+'" and its '+n+' question(s)? This can\'t be undone.'))return;
+        qaMutate(b=>{const i=b.findIndex(x=>x.id===ch.id);if(i>=0)b.splice(i,1);});toast("Chapter deleted");
+      });
+      body.appendChild(foot);
+      list.appendChild(box);
+    });
+    if(!any&&!(qaEdit&&qaEdit.newChapter)){
+      const e=document.createElement("div");e.className="empty";
+      e.textContent=q?'Nothing matches "'+qaSearch+'"':"No chapters yet — click ＋ New chapter to start your Q&A book.";
+      list.appendChild(e);
+    }
+  }
+
   // ============ WIRE ============
   function cpActive(){
     if(currentView==="cicd")return cicdSubView==="scripts"?"scripts":"cicdqa";
@@ -2657,6 +2806,7 @@
     $("#kubectlView").style.display = v==="kubectl" ? "" : "none";
     $("#helmView").style.display = v==="helm" ? "" : "none";
     $("#dockerView").style.display = v==="docker" ? "" : "none";
+    $("#qabookView").style.display = v==="qabook" ? "" : "none";
     $("#terraformView").style.display = v==="terraform" ? "" : "none";
     $("#cicdView").style.display = v==="cicd" ? "" : "none";
     $("#pipesView").style.display = v==="pipes" ? "" : "none";
@@ -2666,6 +2816,7 @@
     if(v==="kubectl") renderKubectlRef();
     if(v==="helm") renderHelmRef();
     if(v==="docker") renderDockerRef();
+    if(v==="qabook") renderQABook();
     if(v==="terraform") renderTerraformRef();
     if(v==="cicd") renderCicdSub();
     if(v==="pipes") renderPipesSub();
@@ -2737,6 +2888,7 @@
           else if(currentView==="k8snotes") renderK8sNotes();
           else if(currentView==="helm") renderHelmRef();
           else if(currentView==="docker") renderDockerRef();
+          else if(currentView==="qabook") renderQABook();
           else if(currentView==="terraform") renderTerraformRef();
           else if(currentView==="cicd"&&cicdSubView==="scripts") renderCicdScripts();
           else if(currentView==="pipes") renderPipesSub();
